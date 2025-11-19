@@ -1,5 +1,15 @@
 # 元素选择器配置
+# 时间选择器
+CURRENT_TIME_SELECTORS = [
+    {"type": "CSS", "selector": "#current-time", "description": "当前时间ID选择器"},
+]
+
+NEXT_TIME_SELECTORS = [
+    {"type": "CSS", "selector": "#next-time", "description": "下一时间ID选择器"},
+]
+
 CURRENT_TZ_SELECTORS = [
+
     {"type": "CSS", "selector": "#a2x", "description": "当前恐怖地带ID选择器(a2x)"},
     {"type": "CSS", "selector": "#current-tz", "description": "主要ID选择器"},
     {"type": "CSS", "selector": ".current-terror-zone", "description": "类选择器"},

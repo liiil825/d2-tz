@@ -11,3 +11,5 @@ class CrawlResult:
     elapsed_time: float
     screenshot_count: int
     current_url: str
+    current_time: Optional[str] = None
+    next_time: Optional[str] = None

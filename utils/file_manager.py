@@ -24,6 +24,8 @@ class FileManager:
                 f.write(f"爬取时间: {results.get('crawl_time', 'N/A')}\n")
                 f.write(f"当前恐怖地带: {results.get('current_tz', '无法获取')}\n")
                 f.write(f"下一个恐怖地带: {results.get('next_tz', '无法获取')}\n")
+                f.write(f"当前时间: {results.get('current_time', '无法获取')}\n")
+                f.write(f"下一时间: {results.get('next_time', '无法获取')}\n")
                 f.write(f"耗时: {results.get('elapsed_time', 'N/A')}秒\n")
                 f.write(f"截图数量: {results.get('screenshot_count', 0)}\n")
                 
@@ -67,10 +69,12 @@ class FileManager:
                 "CrawlTime": results.get('crawl_time', 'N/A'),
                 "CurrentTZ": results.get('current_tz', 'N/A'),
                 "NextTZ": results.get('next_tz', 'N/A'),
+                "CurrentTime": results.get('current_time', 'N/A'),
+                "NextTime": results.get('next_time', 'N/A'),
                 "ElapsedTime": f"{results.get('elapsed_time', 'N/A')} seconds",
                 "CurrentURL": results.get('current_url', 'N/A'),
                 "ScreenshotCount": results.get('screenshot_count', 0),
-                "Status": "Successfully obtained Terror Zone information" if results.get('current_tz') else "Failed to obtain Terror Zone information, please check logs and screenshots for debugging"
+                "Status": "Successfully" if results.get('current_tz') else "Failed to obtain Terror Zone information, please check logs and screenshots for debugging"
             }
             
             # 添加新记录到列表

@@ -10,7 +10,7 @@ from browser.human_behavior import HumanBehaviorSimulator
 from utils.error_handler import ErrorHandler
 from utils.screenshot_utils import ScreenshotUtils
 from utils.file_manager import FileManager
-from crawler.element_selectors import CURRENT_TZ_SELECTORS, NEXT_TZ_SELECTORS, REFRESH_SELECTORS
+from crawler.element_selectors import CURRENT_TZ_SELECTORS, NEXT_TZ_SELECTORS, REFRESH_SELECTORS, CURRENT_TIME_SELECTORS, NEXT_TIME_SELECTORS
 
 class TZCrawler:
     """恐怖地带爬虫核心类"""
@@ -249,6 +249,12 @@ class TZCrawler:
             # 获取下一个恐怖地带信息
             next_tz = await self.get_element_content("x2a", "下一个恐怖地带")
             
+            # 获取当前时间信息
+            current_time = await self.get_element_content("current-time", "当前时间")
+            
+            # 获取下一时间信息
+            next_time = await self.get_element_content("next-time", "下一时间")
+            
             # 如果找不到信息，尝试备选方法
             if not current_tz or not next_tz:
                 current_tz, next_tz = await self._try_alternative_methods(current_tz, next_tz)
@@ -259,6 +265,8 @@ class TZCrawler:
             result = {
                 'current_tz': current_tz,
                 'next_tz': next_tz,
+                'current_time': current_time,
+                'next_time': next_time,
                 'crawl_time': crawl_time,
                 'elapsed_time': round(elapsed_time, 2),
                 'screenshot_count': self.screenshot_utils.screenshot_count,
