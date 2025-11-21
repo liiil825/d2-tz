@@ -5,12 +5,18 @@ from datetime import datetime
 class ScreenshotUtils:
     """截图工具类"""
     
-    def __init__(self):
+    def __init__(self, settings):
         self.screenshot_count = 0
-        os.makedirs('screenshots', exist_ok=True)
+        self.settings = settings
+        if self.settings.is_screenshot_enabled():
+            os.makedirs('screenshots', exist_ok=True)
     
     async def capture_screenshot(self, page, suffix=""):
         """捕获当前页面的截图用于调试"""
+        if not self.settings.is_screenshot_enabled():
+            logging.debug("截图功能已禁用")
+            return None
+            
         if not page:
             logging.warning("无法捕获截图，页面未初始化")
             return None

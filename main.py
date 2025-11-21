@@ -9,6 +9,7 @@ from crawler.tz_crawler import TZCrawler
 from utils.error_handler import ErrorHandler
 from utils.screenshot_utils import ScreenshotUtils
 from utils.file_manager import FileManager
+from utils.notification_utils import NotificationUtils
 
 async def main():
     """主函数"""
@@ -24,8 +25,9 @@ async def main():
     error_logger = setup_logging()
     settings = CrawlerSettings()
     error_handler = ErrorHandler(error_logger)
-    screenshot_utils = ScreenshotUtils()
-    file_manager = FileManager()
+    screenshot_utils = ScreenshotUtils(settings)
+    file_manager = FileManager(settings)
+    notification_utils = NotificationUtils()  # 初始化通知工具
     
     # 创建爬虫实例
     crawler = TZCrawler(settings, error_handler, screenshot_utils)
@@ -58,6 +60,19 @@ async def main():
             history_file = file_manager.save_results_with_timestamp(results)
             if history_file:
                 logging.info(f"历史记录已保存到: {history_file}")
+            
+            # 检查并通知优质恐怖地带（如果通知功能已启用）
+            current_tz = results.get('current_tz')
+            next_tz = results.get('next_tz')
+            logging.info("检查优质恐怖地带...")
+            
+            # 根据配置决定是否发送通知
+            if settings.is_notification_enabled():
+                notification_status = notification_utils.check_and_notify_high_quality_tz(current_tz, next_tz)
+                if notification_status['current_tz_notified'] or notification_status['next_tz_notified']:
+                    logging.info("优质恐怖地带通知已发送")
+            else:
+                logging.info("通知功能已禁用，跳过通知发送")
         else:
             logging.error("爬取失败，未获取到任何结果")
             logging.warning("请查看 playwright_crawler.log 和 error_logs/ 目录获取详细信息")

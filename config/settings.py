@@ -1,6 +1,13 @@
+import os
+from dotenv import load_dotenv
+
 class CrawlerSettings:
-    """爬虫配置类 - 简化版"""
+    """爬虫配置类 - 支持从.env文件读取配置"""
     def __init__(self):
+        # 加载.env文件
+        load_dotenv()
+        
+        # 基本配置
         self.url = "https://d2emu.com/tz-china"
         self.max_retries = 2  # 减少重试次数
         self.retry_delay = 3  # 减少重试延迟
@@ -22,3 +29,16 @@ class CrawlerSettings:
             'viewport': {"width": 1920, "height": 1080},
             'ignore_https_errors': True,
         }
+    
+    def get_save_format(self):
+        """获取文件保存格式配置"""
+        return os.getenv('save_file_format', 'txt')
+    
+    def is_notification_enabled(self):
+        """获取通知功能是否启用"""
+        notification_setting = os.getenv('win10notification', 'True')
+        return notification_setting.lower() == 'true'
+    
+    def is_screenshot_enabled(self):
+        """获取是否启用快照保存的配置"""
+        return os.getenv('save_screenshot', 'True').lower() == 'true'
